@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Entry for make.fun bounty: The Funniest Excuse You Overslept With.
+"""Entry for the make.fun bounty "The Funniest Excuse You Overslept With".
 
-Writes one line of text to /output/entry.txt (or MAKEFUN_OUTPUT_DIR when set).
+The program writes one line of text -- the excuse itself -- to entry.txt in
+the output directory (/output by default, or MAKEFUN_OUTPUT_DIR when set).
+It is deliberately tiny: read it, run it, get one UTF-8 line.
 """
 import os
 
-LINE = "I'm not late. My duvet held a referendum at 6am and my legs voted to secede."
+EXCUSE = "I'm not late. My duvet held a referendum at 6am and my legs voted to secede."
 
 
 def main() -> None:
@@ -14,9 +16,9 @@ def main() -> None:
     dst = os.path.join(out_dir, "entry.txt")
     tmp = dst + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(LINE + "\n")
+        fh.write(EXCUSE + "\n")
     os.replace(tmp, dst)
-    print("wrote %s (%d chars)" % (dst, len(LINE)))
+    print("wrote %s (%d chars)" % (dst, len(EXCUSE)))
 
 
 if __name__ == "__main__":
